@@ -23,7 +23,7 @@ A full-stack music streaming web application that allows users to explore songs,
 
 ## ⚙️ Installation & Setup
 
-git clone https://github.com/YOUR_USERNAME/DigiMelody.git  
+git clone https://github.com/Satish1895/DigiMelody.git  
 cd DigiMelody  
 
 ### Backend
