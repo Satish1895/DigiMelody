@@ -1,37 +1,41 @@
 ﻿# DigiMelody 🎵
 
-A full-stack music streaming web application that allows users to explore songs, artists, and manage playlists with a modern and responsive UI.
+A full-stack music streaming web application built with Node.js, Express, MongoDB (GridFS), and a multi-page HTML, CSS, and JavaScript frontend.
 
 ---
 
 ## 🚀 Features
-- 🎧 Browse songs and artists
-- 🔐 User authentication (Login/Register)
-- 📂 Playlist management
-- 🌐 Multi-page navigation (Language hits, Top artists)
-- 📱 Responsive UI design
+- 🎧 Browse and stream audio tracks by language and artist
+- 🔐 User authentication with JWT (`jsonwebtoken`) and `bcrypt` password hashing
+- 📤 Protected audio file uploads stored in MongoDB GridFS via Multer
+- 🌐 Multi-page navigation (Language hits, Top artists, Upload, Listen)
 
 ---
 
 ## 🛠️ Tech Stack
-- Frontend: HTML, CSS, Bootstrap
-- Backend: Node.js / Flask
-- Database: MongoDB / SQLite
-- Version Control: Git & GitHub
+- **Frontend:** HTML, CSS, Vanilla JavaScript
+- **Backend:** Node.js, Express.js, Multer
+- **Database & Storage:** MongoDB (`GridFSBucket` for audio files)
+- **Authentication:** JSON Web Tokens (JWT), `bcrypt`
+- **Version Control:** Git & GitHub
 
 ---
 
 ## ⚙️ Installation & Setup
 
-git clone https://github.com/Satish1895/DigiMelody.git  
-cd DigiMelody  
+```bash
+git clone https://github.com/Satish1895/DigiMelody.git
+cd DigiMelody/backend
+npm install
+```
 
-### Backend
+Create a `.env` file in `backend/` based on `backend/.env.example`:
 
-cd backend  
-npm install  
-npm start  
+```bash
+cp .env.example .env
+# Fill in PORT, MONGO_URI, DATABASE_NAME, and JWT_SECRET
+npm start
+```
 
 ### Frontend
-
-Open index.html in browser
+Open `frontend/index.html` in your browser (or serve the `frontend/` directory with a local static server).

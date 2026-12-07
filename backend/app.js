@@ -4,7 +4,7 @@ const express = require("express");
 const multer = require("multer");
 const { MongoClient, GridFSBucket } = require("mongodb");
 const cors = require("cors");
-const bcrypt = require("bcryptjs");
+const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
 const app = express();
@@ -145,7 +145,7 @@ app.post("/upload", authenticateToken, upload.single("file"), (req, res) => {
   });
 
   uploadStream.end(req.file.buffer);
-  uploadStream.on("finish", () => {
+  uploadStream.on("finish", async () => {
     const songMetadata = {
       filename: req.file.originalname,
       title,
@@ -155,15 +155,13 @@ app.post("/upload", authenticateToken, upload.single("file"), (req, res) => {
       uploadDate: new Date(),
     };
 
-    db.collection("songs").insertOne(songMetadata, (err) => {
-      if (err) {
-        return res
-          .status(500)
-          .send({ message: "Error saving song metadata." });
-      }
-
+    try {
+      await db.collection("songs").insertOne(songMetadata);
       res.status(200).send({ message: "File uploaded successfully." });
-    });
+    } catch (err) {
+      console.error("Error saving song metadata:", err);
+      res.status(500).send({ message: "Error saving song metadata." });
+    }
   });
 
   uploadStream.on("error", (err) => {
